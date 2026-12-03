@@ -1,0 +1,42 @@
+<app-page-banner
+  title="Contact us"
+  crumb="Contact us"
+  image="images/banner-contact.webp"
+  imageAlt="Bright open-plan office interior"
+/>
+
+<section class="section-pad">
+  <div class="site-container max-w-3xl">
+    <h2 class="text-[32px] leading-tight font-medium text-heading">Talk to the team</h2>
+    <p class="mt-4 text-[15px] leading-7 text-body">
+      Call or email with the project details. We will reply using the same contact.
+    </p>
+    <ul class="mt-8 space-y-4 text-base text-heading">
+      @if (site.contact.phone) {
+        <li>
+          <a class="inline-flex items-center gap-2 hover:text-brand" [href]="telHref(site.contact.phone)">
+            <app-icon name="phone" [size]="18" /> {{ site.contact.phone }}
+          </a>
+        </li>
+      }
+      @for (email of site.contact.emails; track email) {
+        <li>
+          <a class="inline-flex items-center gap-2 hover:text-brand" [href]="'mailto:' + email">
+            <app-icon name="mail" [size]="18" /> {{ email }}
+          </a>
+        </li>
+      }
+      @if (site.contact.address) {
+        <li class="flex items-start gap-2">
+          <app-icon name="map-pin" [size]="18" class="mt-0.5 shrink-0" />
+          <span class="whitespace-pre-line">
+            {{ site.contact.address }}
+            @if (site.contact.mapUrl) {
+              <a class="mt-1 block font-semibold text-brand" [href]="site.contact.mapUrl" target="_blank" rel="noopener">Open map</a>
+            }
+          </span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

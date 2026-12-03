@@ -1,0 +1,68 @@
+<header
+  class="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
+  [class.bg-ink]="scrolled() || menuOpen()"
+  [class.shadow-lg]="scrolled() || menuOpen()"
+  [class.bg-gradient-to-b]="!scrolled() && !menuOpen()"
+  [class.from-black/75]="!scrolled() && !menuOpen()"
+  [class.to-transparent]="!scrolled() && !menuOpen()"
+>
+  <div class="mx-auto flex h-20 max-w-[1440px] items-center gap-4 px-4 sm:px-6 lg:px-8">
+    <a routerLink="/" class="shrink-0 rounded-md bg-white px-2 py-1" aria-label="Sasnet Advertising, home">
+      <img
+        [src]="site.logo.src"
+        [alt]="site.logo.alt"
+        [width]="site.logo.width"
+        [height]="site.logo.height"
+        class="h-12 w-auto sm:h-[58px]"
+      />
+    </a>
+
+    <nav class="ml-auto hidden items-center gap-4 xl:flex xl:gap-5" aria-label="Primary">
+      @for (link of links; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive
+          #primaryLink="routerLinkActive"
+          [routerLinkActiveOptions]="{ exact: !!link.exact }"
+          class="text-[13px] tracking-wide uppercase transition-colors hover:text-brand"
+          [class.text-brand]="primaryLink.isActive"
+          [class.text-white]="!primaryLink.isActive"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="ml-auto inline-flex h-11 w-11 items-center justify-center text-white xl:hidden"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-nav"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+    >
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="26" />
+    </button>
+  </div>
+</header>
+
+@if (menuOpen()) {
+  <div id="mobile-nav" class="fixed inset-x-0 top-20 bottom-0 z-40 overflow-y-auto bg-ink xl:hidden">
+    <nav class="flex flex-col px-6 py-4" aria-label="Mobile">
+      @for (link of links; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive
+          #mobileLink="routerLinkActive"
+          [routerLinkActiveOptions]="{ exact: !!link.exact }"
+          class="border-b border-white/10 py-4 text-sm tracking-wide uppercase"
+          [class.text-brand]="mobileLink.isActive"
+          [class.text-white]="!mobileLink.isActive"
+          (click)="closeMenu()"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+  </div>
+}

@@ -1,0 +1,16 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<app-header />
+<main id="main">
+  <router-outlet />
+</main>
+<app-footer />
+@if (showTop()) {
+  <button
+    type="button"
+    class="fixed right-4 bottom-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-heading text-white shadow-lg transition-colors hover:bg-brand"
+    (click)="scrollTop()"
+    aria-label="Back to top"
+  >
+    <app-icon name="arrow-up" />
+  </button>
+}

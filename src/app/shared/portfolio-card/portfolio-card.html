@@ -1,0 +1,29 @@
+<a
+  class="group relative block h-full overflow-hidden"
+  [routerLink]="['/portfolio']"
+  [queryParams]="{ category: item().category }"
+  [attr.aria-label]="item().title + ', ' + item().category"
+>
+  <img
+    [src]="item().image.src"
+    [alt]="item().image.alt"
+    width="900"
+    height="640"
+    loading="lazy"
+    class="h-full w-full object-cover transition duration-700 group-hover:scale-105 group-focus-visible:scale-105"
+  />
+  <span
+    class="absolute inset-0 flex scale-75 flex-col items-center justify-center bg-[rgb(14_14_14/0.82)] opacity-0 transition duration-700 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+  >
+    <span class="px-4 text-center text-[22px] font-medium tracking-wide text-white uppercase md:text-[28px]">
+      {{ item().category }}
+    </span>
+    <span class="mt-2 px-6 text-center text-sm text-white/80">{{ item().title }}</span>
+    <span
+      class="mt-5 flex h-12 w-12 items-center justify-center rounded-full text-white"
+      style="background: var(--gradient-brand)"
+    >
+      <app-icon name="arrow-up-right" />
+    </span>
+  </span>
+</a>

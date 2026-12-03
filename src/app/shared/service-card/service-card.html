@@ -1,0 +1,18 @@
+<a
+  [routerLink]="['/services', service().slug]"
+  class="img-zoom group relative block h-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+>
+  <img
+    [src]="service().image.src"
+    [alt]="service().image.alt"
+    width="800"
+    height="860"
+    loading="lazy"
+    class="h-full w-full object-cover"
+  />
+  <span
+    class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-5 pt-20 pb-7 text-center text-[18px] font-medium tracking-wide text-white uppercase sm:text-[22px]"
+  >
+    {{ service().title }}
+  </span>
+</a>

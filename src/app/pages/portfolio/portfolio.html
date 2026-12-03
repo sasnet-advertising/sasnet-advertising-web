@@ -1,0 +1,35 @@
+<app-page-banner
+  title="Portfolio"
+  crumb="Portfolio"
+  image="images/banner-portfolio.webp"
+  imageAlt="City street lined with illuminated billboards"
+/>
+
+<section class="section-pad" appReveal>
+  <div class="site-container">
+    <p class="max-w-3xl text-sm leading-6 text-body">
+      Sample photography for layout review. These are not Sasnet client projects. Replace them with real work before launch.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter work by category">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          class="rounded-full border px-4 py-2 text-sm font-medium transition-colors"
+          [class]="active() === category ? 'border-brand bg-brand text-white' : 'border-line text-heading hover:border-brand'"
+          [attr.aria-pressed]="active() === category"
+          (click)="select(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+
+    <div class="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3">
+      @for (item of items(); track item.title) {
+        <div class="mb-4 break-inside-avoid" [class]="item.wide ? 'h-[420px]' : 'h-[300px]'">
+          <app-portfolio-card [item]="item" />
+        </div>
+      }
+    </div>
+  </div>
+</section>

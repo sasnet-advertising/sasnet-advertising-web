@@ -1,0 +1,25 @@
+<app-page-banner
+  title="Services"
+  crumb="Services"
+  image="images/banner-services.webp"
+  imageAlt="Stage lighting over a live event"
+/>
+
+<section class="section-pad" appReveal>
+  <div class="site-container">
+    <p class="max-w-3xl text-[15px] leading-7 text-body">
+      Six ways Sasnet Advertising puts a business in front of people: events, exhibition stands, branding, signage,
+      vehicle branding and display stands. Open a service to see what is included.
+    </p>
+    <div class="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
+      @for (service of services; track service.slug; let odd = $odd) {
+        <div class="mb-6 break-inside-avoid">
+          <div [class]="odd ? 'h-[420px]' : 'h-[320px]'">
+            <app-service-card [service]="service" />
+          </div>
+          <p class="mt-3 text-sm leading-6 text-body">{{ service.summary }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

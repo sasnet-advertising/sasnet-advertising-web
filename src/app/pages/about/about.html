@@ -1,0 +1,83 @@
+<app-page-banner
+  title="About us"
+  crumb="About us"
+  image="images/banner-about.webp"
+  imageAlt="People working together around a meeting table"
+/>
+
+<section class="section-pad" appReveal>
+  <div class="site-container grid items-center gap-10 lg:grid-cols-2">
+    <div>
+      <h2 class="text-[32px] leading-tight font-medium text-heading md:text-[37px]">One team, from the idea to the install</h2>
+      <div class="mt-5 space-y-4 text-[15px] leading-7 text-body">
+        <p>
+          Sasnet Advertising is a full-service advertising company. We design and produce branding, signage,
+          exhibition stands, vehicle graphics, display stands and events.
+        </p>
+        <p>
+          The work is practical. A sign has to be readable, a stand has to be finished on time, and a vehicle wrap
+          has to survive the road. Design, production and installation stay with the same team so nothing is lost
+          between the approval and the finished piece.
+        </p>
+        <p>
+          The office is at Business Tower, Al-Madinah Al-Munawarah Rd, Jeddah. Company history and team names
+          will be added here when they are confirmed.
+        </p>
+      </div>
+      <a routerLink="/contact" class="btn-pill mt-8">Contact us</a>
+    </div>
+    <div class="img-zoom overflow-hidden rounded-[24px]">
+      <img
+        src="images/about-team.webp"
+        alt="Team in discussion around a conference table"
+        width="1000"
+        height="760"
+        loading="lazy"
+        class="h-full max-h-[520px] w-full object-cover"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="bg-[#f7f7f8] py-16" appReveal>
+  <div class="site-container">
+    <h2 class="section-title">How we work</h2>
+    <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      @for (value of values; track value.label) {
+        <li class="rounded-2xl bg-white p-6 shadow-[0_8px_24px_rgba(40,42,57,0.06)]">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full text-white" style="background: var(--gradient-brand)">
+            <app-icon [name]="value.icon" />
+          </span>
+          <h3 class="mt-4 text-lg font-semibold text-heading">{{ value.label }}</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            @switch (value.label) {
+              @case ('Craft') { Design that can actually be built, printed and installed. }
+              @case ('Precision') { Measurements, materials and finishes decided before production starts. }
+              @case ('Consistency') { The same brand, carried from print to signage to the show floor. }
+              @default { One point of contact from the first brief to the final install. }
+            }
+          </p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section-pad" appReveal>
+  <div class="site-container">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <h2 class="section-title">What we make</h2>
+      <a appCircleLink routerLink="/services">View all services</a>
+    </div>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      @for (service of services; track service.slug) {
+        <li>
+          <a [routerLink]="['/services', service.slug]" class="block rounded-2xl border border-line p-5 transition hover:border-brand">
+            <h3 class="text-lg font-semibold text-heading">{{ service.title }}</h3>
+            <p class="mt-2 text-sm leading-6 text-body">{{ service.summary }}</p>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

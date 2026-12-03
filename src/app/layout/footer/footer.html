@@ -1,0 +1,93 @@
+<footer class="bg-ink text-white">
+  <div class="site-container flex border-b border-white/10 py-5 sm:justify-end">
+    <form class="flex w-full max-w-md" (submit)="subscribe($event)">
+      <label class="sr-only" for="newsletter-email">Email address for the newsletter</label>
+      <input
+        id="newsletter-email"
+        type="email"
+        name="email"
+        autocomplete="email"
+        placeholder="Subscribe to our newsletter"
+        [value]="newsletterEmail()"
+        (input)="onNewsletterInput($event)"
+        class="min-w-0 flex-1 border border-white/15 bg-white/5 px-4 text-sm text-white outline-none placeholder:text-white/50 focus:border-white/40"
+      />
+      <button type="submit" class="btn-pill rounded-none px-4" aria-label="Subscribe">
+        <app-icon name="mail" [size]="18" />
+      </button>
+    </form>
+  </div>
+  @if (newsletterNotice()) {
+    <p class="site-container pt-3 text-sm text-white/70" role="status">{{ newsletterNotice() }}</p>
+  }
+
+  <div class="site-container grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr]">
+    <div>
+      <a routerLink="/" class="inline-flex rounded-md bg-white px-2 py-1" aria-label="Sasnet Advertising, home">
+        <img
+          [src]="site.logo.src"
+          [alt]="site.logo.alt"
+          [width]="site.logo.width"
+          [height]="site.logo.height"
+          class="h-14 w-auto"
+        />
+      </a>
+      <p class="mt-5 max-w-md text-sm leading-7 text-white/70">{{ site.description }}</p>
+      <ul class="mt-5 space-y-2 text-sm">
+        @for (email of site.contact.emails; track email) {
+          <li>
+            <a class="inline-flex items-center gap-2 hover:text-brand" [href]="'mailto:' + email">
+              <app-icon name="mail" [size]="18" /> {{ email }}
+            </a>
+          </li>
+        }
+        @if (site.contact.phone) {
+          <li>
+            <a class="inline-flex items-center gap-2 hover:text-brand" [href]="telHref(site.contact.phone)">
+              <app-icon name="phone" [size]="18" /> {{ site.contact.phone }}
+            </a>
+          </li>
+        }
+        @if (site.contact.address) {
+          <li class="flex items-start gap-2">
+            <app-icon name="map-pin" [size]="18" class="mt-0.5 shrink-0" />
+            <span>
+              <span class="whitespace-pre-line">{{ site.contact.address }}</span>
+              @if (site.contact.mapUrl) {
+                <a class="mt-1 block font-semibold text-brand" [href]="site.contact.mapUrl" target="_blank" rel="noopener">Open map</a>
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-lg font-semibold">Quick links</h2>
+      <ul class="mt-4 space-y-2 text-sm text-white/75">
+        @for (link of links; track link.path) {
+          <li><a [routerLink]="link.path" class="transition-colors hover:text-white">{{ link.label }}</a></li>
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-lg font-semibold">Services</h2>
+      <ul class="mt-4 space-y-2 text-sm text-white/75">
+        @for (service of services; track service.slug) {
+          <li>
+            <a [routerLink]="['/services', service.slug]" class="transition-colors hover:text-white">
+              {{ service.title }}
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <p class="site-container py-4 text-center text-sm text-white/55">
+      © {{ year }} Sasnet Advertising. All rights reserved.
+    </p>
+  </div>
+</footer>
