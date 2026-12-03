@@ -12,7 +12,7 @@ export const SITE = {
   },
   contact: {
     phone: '+966 54 406 5093',
-    emails: ['Info@sasnetadv.com', 'Marketing@sanetadv.com'],
+    emails: ['Info@sasnetadv.com', 'Marketing@sasnetadv.com'],
     address: 'Business Tower\nAl-Madinah Al-Munawarah Rd, Jeddah',
     mapUrl:
       'https://www.google.com/maps/search/?api=1&query=Business%20Tower%2C%20Al-Madinah%20Al-Munawarah%20Rd%2C%20Jeddah',
